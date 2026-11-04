@@ -20,18 +20,22 @@ Use this skill when asked to write a description for a GitHub pull request ("PR"
 1. Determine the PR number for which you will write a description.
     * If a PR number **IS NOT** specified, use the PR number of the current branch, which can be determined using the instructions in [GetCurrentGitBranchPrNumber.md](references/GetCurrentGitBranchPrNumber.md).
     * If a PR number *IS* specified then just use it, assuming that it is a PR number in the remote GitHub repository.
+    * If a PR number is not specified and the current branch does not have a PR (e.g. the changes are only local), then do not treat this as an error; instead, write the description for the local changes (e.g. the current branch's changes relative to the branch into which they will likely be merged).
   
 2. Learn about the PR for which you will write a description.
     * Consider the diff of the PR against the branch into which it will be merged.
     * Consider other relevant aspects of the PR for writing the description, such as its title and commit messages.
+    * If there is no PR (i.e. local changes), then consider the equivalent local information instead, such as the local diff and commit messages.
     * If the PR already has a description then ignore it, as it may be incorrect or outdated.
 
 3. Write a description for the PR, using the information acquired about the PR and using template and examples below.
-    * If no write destination is specified, then write the description into a file in the current directory named `PrDescription.md`. Print the contents of this file in the chat and report the file to which it was saved.
+    * If no write destination is specified, then save the description as an artifact named `PrDescription-<PR number>.md` (e.g. `PrDescription-7714.md`). If there is no PR number, then use a short identifier for the changes being described instead of the PR number (e.g. the branch name). If this artifact already exists (e.g. from a previous run for the same PR or changes) then overwrite it. Print the contents of this file in the chat and report the file to which it was saved.
+        * **DO NOT** write the file into the current directory or anywhere else inside the repository, to avoid leaving behind a dangling file.
+        * If the agent does not support artifacts, then do not write a file at all; just print the description in the chat.
 
 ## Error Handling
 
-If any command fails or you are unable to write to a file when needed, then abort and report the error to the user.
+If any command fails or you are unable to write to a file when needed, then abort and report the error to the user. The one exception is failing to find a PR for the current branch, which should be handled as described in the instructions above.
 
 ## PR Description Structure
 

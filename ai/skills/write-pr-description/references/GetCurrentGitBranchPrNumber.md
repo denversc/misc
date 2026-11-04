@@ -40,5 +40,4 @@ In this example the PR number of the current Git branch is "12345".
 
 If the command completes with a non-zero exit code
 or with a message like "no pull requests found"
-then this is an error and you MUST report
-the error that you were unable to determine the PR number.
+then the current branch does not have a PR number.
